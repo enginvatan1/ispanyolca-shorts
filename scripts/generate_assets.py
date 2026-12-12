@@ -63,7 +63,7 @@ Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
     return json.loads(raw_text)
 
 
-async def generate_voiceover(text: str, output_path: str, voice: str = "es-MX-DaliaNeural"):
+async def generate_voiceover(text: str, output_path: str, voice: str = "es-MX-JorgeNeural"):
     communicate = edge_tts.Communicate(text=text, voice=voice)
     timings = []
     with open(output_path, "wb") as f:
