@@ -62,9 +62,9 @@ const backgrounds =
     (scriptData as { backgrounds?: string[] }).backgrounds!.length > 0
       ? (scriptData as { backgrounds?: string[] }).backgrounds!
       : ["assets/background_1.mp4"];
-
-  const segmentLength = Math.max(1, Math.ceil(durationInFrames / backgrounds.length));
-  const bgIndex = Math.min(Math.floor(frame / segmentLength), backgrounds.length - 1);
+const progressRatio = maxAudioSec > 0 ? Math.min(0.9999, Math.max(0, currentSec / maxAudioSec)) : 0;
+  const bgIndex = Math.min(backgrounds.length - 1, Math.floor(progressRatio * backgrounds.length));
+ 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
       <OffthreadVideo
